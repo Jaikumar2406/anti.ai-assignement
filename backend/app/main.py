@@ -1,6 +1,7 @@
 """DWIO FastAPI application entry point."""
 
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -20,6 +21,7 @@ from .api import (
 )
 from .api.deps import require_api_key
 from .config import settings
+from .keepalive import run_keepalive
 from .logging_config import configure_logging
 from .scheduler import shutdown_scheduler, start_scheduler
 
@@ -32,8 +34,21 @@ async def lifespan(_: FastAPI):
     configure_logging()
     if settings.scheduler_enabled and settings.app_env != "test":
         start_scheduler()
-    yield
-    shutdown_scheduler()
+
+    stop_event = asyncio.Event()
+    keepalive_task = None
+    if settings.keep_alive_enabled and settings.app_env != "test":
+        keepalive_task = asyncio.create_task(run_keepalive(stop_event))
+
+    try:
+        yield
+    finally:
+        stop_event.set()
+        if keepalive_task is not None:
+            keepalive_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await keepalive_task
+        shutdown_scheduler()
 
 
 app = FastAPI(
@@ -44,7 +59,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[origin.strip() for origin in settings.cors_origins.split(",") if origin.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

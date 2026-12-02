@@ -24,6 +24,13 @@ def test_health_needs_no_auth(client):
     assert body["adapter"] == settings.platform_adapter
 
 
+def test_keep_alive_needs_no_auth(client):
+    for path in ("/keep-alive", "/api/v1/keep-alive"):
+        response = client.get(path)
+        assert response.status_code == 200
+        assert response.json()["status"] == "ok"
+
+
 def test_sources_requires_api_key(client):
     response = client.get("/api/v1/sources")
     assert response.status_code == 401

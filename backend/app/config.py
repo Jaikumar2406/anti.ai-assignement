@@ -11,12 +11,17 @@ class Settings(BaseSettings):
     app_env: str = "dev"
     api_key: str = "change-me"
     database_url: str = "sqlite:///./dwio.db"
+    cors_origins: str = "http://localhost:5173"
 
     collect_interval: int = 30
     correlate_interval: int = 1
     rescore_interval: int = 60
     enrichment_ttl_hours: int = 24
     scheduler_enabled: bool = True
+
+    keep_alive_enabled: bool = True
+    keep_alive_interval_seconds: int = 4
+    keep_alive_url: str = ""
 
     flag_threshold: int = 70
     watch_threshold: int = 40

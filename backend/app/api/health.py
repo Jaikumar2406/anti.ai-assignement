@@ -1,5 +1,7 @@
 """Health check endpoint."""
 
+from datetime import datetime, timezone
+
 from fastapi import APIRouter, Depends
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -8,6 +10,11 @@ from ..config import settings
 from ..db import get_db
 
 router = APIRouter(tags=["health"])
+
+
+@router.get("/keep-alive")
+def keep_alive() -> dict:
+    return {"status": "ok", "timestamp": datetime.now(timezone.utc).isoformat()}  # noqa: UP017
 
 
 @router.get("/health")

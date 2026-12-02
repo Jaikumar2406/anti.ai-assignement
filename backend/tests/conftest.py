@@ -3,6 +3,7 @@
 import os
 
 os.environ.setdefault("SCHEDULER_ENABLED", "false")
+os.environ.setdefault("KEEP_ALIVE_ENABLED", "false")
 
 import pytest
 from fastapi.testclient import TestClient
