@@ -5,6 +5,7 @@ pydantic-settings
 sqlalchemy>=2.0
 alembic
 psycopg2-binary
+psycopg[binary]>=3.2
 apscheduler
 httpx
 iocextract
