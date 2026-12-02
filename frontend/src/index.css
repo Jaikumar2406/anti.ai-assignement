@@ -1,3 +1,180 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg: #030305;
+  --glass-line: rgba(255, 255, 255, 0.1);
+  --muted: rgba(235, 238, 255, 0.57);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: #fff;
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(1100px 560px at 12% -8%, rgba(255, 154, 202, 0.1), transparent 62%),
+    radial-gradient(1000px 640px at 88% -4%, rgba(183, 162, 255, 0.13), transparent 62%),
+    radial-gradient(900px 600px at 50% 112%, rgba(139, 105, 255, 0.11), transparent 62%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(255, 155, 202, 0.28);
+  color: #fff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+  background-clip: content-box;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Inter Display", "Inter", "Poppins", sans-serif;
+  }
+
+  main h1 {
+    letter-spacing: -0.022em;
+    color: transparent;
+    background: linear-gradient(90deg, #ffb2d5 0%, #f3dffb 12%, #fff 30%, #fff 70%, #e5d4ff 88%, #c6a4ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 10px 34px rgba(210, 190, 255, 0.08));
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: #f1effa;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgba(235, 238, 255, 0.32);
+  }
+
+  select option {
+    background: #0b0914;
+    color: #f1effa;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.34);
+    box-shadow: 0 0 0 3px rgba(183, 162, 255, 0.16);
+  }
+}
+
+@layer components {
+  .dwio-panel {
+    border: 1px solid var(--glass-line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.022));
+    backdrop-filter: blur(18px) saturate(122%);
+    -webkit-backdrop-filter: blur(18px) saturate(122%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 28px 80px -40px rgba(0, 0, 0, 0.95),
+      0 0 40px rgba(139, 105, 255, 0.05);
+  }
+
+  .dwio-brand__mark {
+    position: relative;
+    display: inline-block;
+    width: 21px;
+    height: 22px;
+    overflow: hidden;
+  }
+
+  .dwio-brand__mark::before,
+  .dwio-brand__mark::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    width: 4px;
+    height: 18px;
+    border-radius: 999px;
+    transform: skewX(-19deg);
+    background: linear-gradient(180deg, #ff9bca 0%, #ffd8eb 36%, #b7a2ff 100%);
+    box-shadow: 0 0 10px rgba(255, 155, 202, 0.25);
+  }
+
+  .dwio-brand__mark::before {
+    left: 5px;
+  }
+
+  .dwio-brand__mark::after {
+    left: 12px;
+  }
+
+  .dwio-nav-dot {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.43);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 50%, #fff 0 2.2px, transparent 2.7px),
+      radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.14) 0 4.4px, transparent 4.9px);
+    box-shadow: 0 0 11px rgba(255, 255, 255, 0.23);
+  }
+
+  .dwio-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.72);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
