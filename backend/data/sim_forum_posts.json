@@ -1,0 +1,23 @@
+[
+  {
+    "external_id": "post-001",
+    "url": "sim://forum/thread/001",
+    "published_at": "2026-11-28T10:30:00Z",
+    "title": "Fresh Emotet C2 up",
+    "content": "New botnet C2 at 45[.]12[.]33[.]9 port 4444, Emotet related. Panel hxxp://45[.]12[.]33[.]9:8080/login. Ignore internal range 10.0.0.5."
+  },
+  {
+    "external_id": "post-002",
+    "url": "sim://paste/002",
+    "published_at": "2026-11-29T08:00:00Z",
+    "title": "Bruteforce target list",
+    "content": "SSH bruteforce targets: 185.220.101.45 and 91.240.118.172. Scanner infra at 192.0.2.14. Ref panel hxxps://91[.]240[.]118[.]172/login."
+  },
+  {
+    "external_id": "post-003",
+    "url": "sim://forum/thread/003",
+    "published_at": "2026-11-30T07:15:00Z",
+    "title": "LockBit affiliate drop",
+    "content": "LockBit ransomware gate at http://lockbitsupp[.]top/gate and http://194[.]26[.]135[.]95/panel. Sample payload SHA256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855."
+  }
+]

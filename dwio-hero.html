@@ -1,0 +1,1063 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030305">
+  <title>DWIO â€” Dark Web Intelligence Orchestrator</title>
+  <meta name="description" content="DWIO unifies threat intelligence, malicious indicators, honeypot activity, and security decisions in one platform.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net" crossorigin>
+  <link rel="preload" as="image" href="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/f1631235-0a76-464d-8f1d-2c4b48a997d5.jpg" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: "Inter Display";
+      src: url("https://rsms.me/inter/font-files/InterDisplay-Light.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 300;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #030305;
+      --white: #ffffff;
+      --muted: rgba(235, 238, 255, 0.57);
+      --muted-soft: rgba(235, 238, 255, 0.39);
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-line: rgba(255, 255, 255, 0.13);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--white);
+      font-family: "Poppins", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100svh;
+      min-height: 680px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: var(--bg);
+      pointer-events: none;
+    }
+
+    .scene__plate {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .scene__layer {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 100%;
+      border: 0;
+    }
+
+    .scene__still {
+      z-index: 0;
+    }
+
+    .scene__video {
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 1.15s ease;
+      will-change: opacity;
+      pointer-events: none;
+    }
+
+    .page.is-video-ready .scene__video {
+      opacity: 1;
+    }
+
+    .scene__vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse at 50% 76%, transparent 0 31%, rgba(3, 3, 5, 0.08) 57%, rgba(3, 3, 5, 0.67) 100%),
+        linear-gradient(180deg, rgba(3, 3, 5, 0.48) 0%, transparent 22%, transparent 82%, var(--bg) 100%);
+      pointer-events: none;
+    }
+    .nav {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.4vw, 36px);
+      flex: 0 0 auto;
+      padding: clamp(20px, 3.2vh, 34px) clamp(20px, 3.4vw, 52px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.19em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand__mark {
+      position: relative;
+      display: inline-block;
+      width: 21px;
+      height: 22px;
+      overflow: hidden;
+    }
+
+    .brand__mark::before,
+    .brand__mark::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      width: 4px;
+      height: 18px;
+      border-radius: 999px;
+      transform: skewX(-19deg);
+      background: linear-gradient(180deg, #ff9bca 0%, #ffd8eb 36%, #b7a2ff 100%);
+      box-shadow: 0 0 10px rgba(255, 155, 202, 0.25);
+    }
+
+    .brand__mark::before {
+      left: 5px;
+    }
+
+    .brand__mark::after {
+      left: 12px;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 1.55vw, 24px);
+      min-width: 0;
+      margin-left: clamp(2px, 1vw, 18px);
+    }
+
+    .nav__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      color: rgba(255, 255, 255, 0.55);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.005em;
+      line-height: 1;
+      white-space: nowrap;
+      transition: color 180ms ease;
+    }
+
+    .nav__link:hover,
+    .nav__link:focus-visible {
+      color: rgba(255, 255, 255, 0.95);
+      outline: none;
+    }
+
+    .nav__link.is-active {
+      color: var(--white);
+    }
+
+    .nav__link.is-active::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.43);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #fff 0 2.2px, transparent 2.7px),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.14) 0 4.4px, transparent 4.9px);
+      box-shadow: 0 0 11px rgba(255, 255, 255, 0.23);
+    }
+
+    .nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 9px;
+      border: 0;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.67);
+      background: transparent;
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .lang:hover,
+    .lang:focus-visible {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.05);
+      outline: none;
+    }
+
+    .lang svg {
+      display: block;
+      width: 13px;
+      height: 13px;
+    }
+
+    .lang .chevron {
+      width: 9px;
+      height: 9px;
+      opacity: 0.62;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      line-height: 1;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.75);
+      outline-offset: 3px;
+    }
+
+    .btn--solid {
+      color: #070709;
+      background: #fff;
+      border: 1px solid #fff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+    }
+
+    .btn--solid:hover {
+      background: #f1eff7;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.31);
+    }
+
+    .btn--ghost {
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn--ghost:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.055);
+    }
+    .hero {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex: 1 1 auto;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+      padding: 0 clamp(18px, 4vw, 30px) clamp(72px, 11vh, 124px);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(100%, 1120px);
+      translate: 0 -1.2vh;
+      pointer-events: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 0 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.74);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.035));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 10px 34px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(15px) saturate(125%);
+      -webkit-backdrop-filter: blur(15px) saturate(125%);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.055em;
+      white-space: nowrap;
+    }
+
+    .eyebrow svg {
+      width: 12px;
+      height: 13px;
+      filter: drop-shadow(0 0 7px rgba(255, 151, 205, 0.62));
+    }
+
+    .headline {
+      margin: clamp(22px, 3vh, 30px) 0 clamp(17px, 2.3vh, 23px);
+      font-family: "Inter Display", "Inter", sans-serif;
+      font-size: clamp(38px, 4.58vw, 66px);
+      font-weight: 300;
+      line-height: 1.06;
+      letter-spacing: -0.038em;
+      color: transparent;
+      background: linear-gradient(90deg, #ffb2d5 0%, #f3dffb 9%, #ffffff 23%, #ffffff 77%, #e5d4ff 91%, #c6a4ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 12px 44px rgba(210, 190, 255, 0.08));
+      text-wrap: balance;
+    }
+
+    .headline span {
+      display: block;
+    }
+
+    .copy {
+      width: min(100%, 760px);
+      margin: 0 0 clamp(23px, 3.2vh, 31px);
+      color: var(--muted);
+      font-size: clamp(12.5px, 1vw, 14.5px);
+      font-weight: 400;
+      line-height: 1.75;
+      letter-spacing: 0.002em;
+      text-wrap: balance;
+    }
+
+    .hero .btn--cta {
+      height: 48px;
+      padding: 0 24px;
+      gap: 11px;
+      font-size: 12.5px;
+      box-shadow:
+        0 12px 42px rgba(255, 255, 255, 0.11),
+        0 0 66px rgba(192, 166, 255, 0.11);
+    }
+
+    .hero .btn--cta .arrow {
+      display: inline-block;
+      font-size: 15px;
+      line-height: 1;
+      transition: transform 180ms ease;
+    }
+
+    .hero .btn--cta:hover .arrow {
+      transform: translateX(3px);
+    }
+    .chips {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .chip {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px 7px 7px;
+      border: 1px solid rgba(255, 255, 255, 0.145);
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.8);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.115), rgba(255, 255, 255, 0.033));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 12px 34px rgba(0, 0, 0, 0.33),
+        0 0 32px rgba(139, 105, 255, 0.1);
+      backdrop-filter: blur(16px) saturate(124%);
+      -webkit-backdrop-filter: blur(16px) saturate(124%);
+      transform: rotate(var(--r, 0deg));
+      opacity: 0;
+      animation: chipIn 0.7s var(--ease) var(--delay, 0s) both;
+      white-space: nowrap;
+    }
+
+    .chip__icon {
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      border: 1px solid rgba(255, 255, 255, 0.125);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.075);
+      color: rgba(255, 255, 255, 0.78);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .chip__icon svg {
+      display: block;
+      width: 12px;
+      height: 12px;
+    }
+
+    .chip__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .chip__label {
+      color: rgba(255, 255, 255, 0.37);
+      font-size: 7px;
+      font-weight: 500;
+      letter-spacing: 0.17em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .chip__value {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.08;
+    }
+
+    .chip--ip {
+      top: 24%;
+      left: 3.8%;
+      --r: -6deg;
+      --delay: 0.82s;
+    }
+
+    .chip--ioc {
+      top: 20%;
+      right: 4.4%;
+      --r: 5deg;
+      --delay: 0.9s;
+    }
+
+    .chip--warn {
+      top: 51%;
+      right: 5.2%;
+      --r: 4deg;
+      --delay: 1s;
+    }
+
+    .chip--shield {
+      top: 48%;
+      left: 6.2%;
+      --r: -4deg;
+      --delay: 1.08s;
+    }
+
+    .chip--warn .chip__icon {
+      color: #ffc48e;
+      background: rgba(255, 166, 94, 0.1);
+      border-color: rgba(255, 181, 122, 0.18);
+    }
+
+    .chip--shield .chip__icon {
+      color: #b7d4ff;
+      background: rgba(122, 171, 255, 0.095);
+      border-color: rgba(151, 188, 255, 0.18);
+    }
+    .scroll-hint {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      bottom: clamp(12px, 2.2vh, 24px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .scroll-hint svg {
+      display: block;
+      width: clamp(228px, 21vw, 318px);
+      height: auto;
+      overflow: visible;
+    }
+
+    .scroll-arc {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.085);
+      stroke-width: 0.7;
+    }
+
+    .scroll-hint text {
+      fill: rgba(255, 255, 255, 0.34);
+      font-family: "Poppins", sans-serif;
+      font-size: 7.2px;
+      font-weight: 500;
+      letter-spacing: 0.29em;
+    }
+
+    .mouse {
+      display: flex;
+      justify-content: center;
+      width: 15px;
+      height: 24px;
+      margin-top: -5px;
+      padding-top: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.23);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.018);
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.035);
+    }
+
+    .mouse span {
+      width: 2px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.48);
+    }
+    .enter {
+      opacity: 0;
+      translate: 0 20px;
+      animation: riseIn 0.82s var(--ease) var(--delay, 0s) both;
+    }
+
+    .headline .line {
+      opacity: 0;
+      translate: 0 20px;
+      animation: riseIn 0.9s var(--ease) var(--delay, 0s) both;
+    }
+
+    @keyframes riseIn {
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+      from {
+        opacity: 0;
+        translate: 0 20px;
+      }
+    }
+
+    @keyframes chipIn {
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+      from {
+        opacity: 0;
+        translate: 0 17px;
+      }
+    }
+    @media (min-aspect-ratio: 2 / 1) {
+      .scene__plate {
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 11%, #000 89%, transparent 100%);
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .nav__links {
+        gap: 13px;
+      }
+
+      .nav__link {
+        font-size: 10.5px;
+      }
+
+      .nav {
+        gap: 15px;
+      }
+
+      .chip {
+        scale: 0.9;
+      }
+    }
+
+    @media (max-width: 1020px) {
+      .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 15px;
+        padding-bottom: 18px;
+      }
+
+      .brand {
+        order: 1;
+      }
+
+      .nav__actions {
+        order: 2;
+      }
+
+      .nav__links {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        justify-content: center;
+      }
+
+      .chip--ip {
+        left: 2.5%;
+      }
+
+      .chip--ioc {
+        right: 2.6%;
+      }
+
+      .chip--warn,
+      .chip--shield {
+        display: none;
+      }
+
+      .hero {
+        padding-bottom: 84px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page {
+        min-height: 620px;
+      }
+
+      .nav {
+        gap: 10px;
+        padding: 18px 16px 14px;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+
+      .nav__links {
+        justify-content: flex-start;
+        gap: 18px;
+        overflow-x: auto;
+        padding: 0 2px 4px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .nav__links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav__link {
+        font-size: 10px;
+      }
+
+      .nav__actions {
+        gap: 6px;
+      }
+
+      .lang {
+        height: 32px;
+        padding: 0 6px;
+      }
+
+      .btn {
+        height: 34px;
+        padding: 0 13px;
+        font-size: 10px;
+      }
+
+      .hero {
+        padding: 10px 17px 70px;
+      }
+
+      .hero__inner {
+        translate: 0 -0.5vh;
+      }
+
+      .headline {
+        font-size: clamp(34px, 8.8vw, 48px);
+        letter-spacing: -0.04em;
+      }
+
+      .copy {
+        max-width: 93%;
+        font-size: 12px;
+        line-height: 1.68;
+      }
+
+      .eyebrow {
+        min-height: 29px;
+        padding: 0 12px;
+        font-size: 9px;
+      }
+
+      .hero .btn--cta {
+        height: 43px;
+        font-size: 11.5px;
+      }
+
+      .chip {
+        scale: 0.8;
+        transform-origin: center;
+      }
+
+      .chip--ip {
+        top: 22%;
+        left: -12px;
+      }
+
+      .chip--ioc {
+        top: 29%;
+        right: -15px;
+      }
+
+      .scroll-hint {
+        bottom: 8px;
+      }
+
+      .scroll-hint svg {
+        width: 228px;
+      }
+
+      .scene__plate {
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
+        mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
+      }
+    }
+
+    @media (max-width: 430px) {
+      .brand {
+        letter-spacing: 0.13em;
+      }
+
+      .btn--ghost {
+        display: none;
+      }
+
+      .nav__links {
+        gap: 15px;
+      }
+
+      .headline {
+        font-size: clamp(31px, 9.2vw, 40px);
+      }
+
+      .copy {
+        max-width: 100%;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scene__video {
+        display: none !important;
+      }
+
+      .enter,
+      .headline .line,
+      .chip {
+        animation: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+      }
+
+      .chip {
+        transform: rotate(var(--r, 0deg)) !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="scene" aria-hidden="true">
+      <div class="scene__plate">
+        <img
+          class="scene__layer scene__still"
+          src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/f1631235-0a76-464d-8f1d-2c4b48a997d5.jpg"
+          alt=""
+          width="1672"
+          height="941"
+          decoding="async"
+          fetchpriority="high">
+        <video
+          class="scene__layer scene__video"
+          src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/e71aea27-a808-4ae3-8231-a469d49285d4.mp4"
+          poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/f1631235-0a76-464d-8f1d-2c4b48a997d5.jpg"
+          width="1280"
+          height="720"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+          aria-hidden="true"
+          tabindex="-1"></video>
+      </div>
+      <div class="scene__vignette"></div>
+    </div>
+
+    <header class="nav enter" style="--delay: 0.05s">
+      <a class="brand" href="#" aria-label="DWIO home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>DWIO</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link is-active" href="#" aria-current="page">Overview</a>
+        <a class="nav__link" href="#">Alerts</a>
+        <a class="nav__link" href="#">IoC Explorer</a>
+        <a class="nav__link" href="#">Honeypot Matches</a>
+        <a class="nav__link" href="#">Blocks</a>
+        <a class="nav__link" href="#">Allowlist</a>
+        <a class="nav__link" href="#">Sources</a>
+        <a class="nav__link" href="#">Settings</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="lang" type="button" aria-label="Select language: English">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M3.7 12h16.6M12 3.4c2.1 2.35 3.2 5.22 3.2 8.6s-1.1 6.25-3.2 8.6c-2.1-2.35-3.2-5.22-3.2-8.6S9.9 5.75 12 3.4Z" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+          <span>EN</span>
+          <svg class="chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a class="btn btn--solid" href="#">Get Started</a>
+        <a class="btn btn--ghost" href="#">Log In</a>
+      </div>
+    </header>
+
+    <main class="hero">
+      <div class="hero__inner">
+        <div class="eyebrow enter" style="--delay: 0.18s">
+          <svg viewBox="0 0 14 16" fill="none" aria-hidden="true">
+            <path d="M8.35 1 2.2 9.02h4.32L5.63 15 11.8 6.97H7.48L8.35 1Z" fill="url(#boltGradient)"/>
+            <defs>
+              <linearGradient id="boltGradient" x1="2.2" y1="1" x2="11.8" y2="15" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff9aca"/>
+                <stop offset="1" stop-color="#b7a2ff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>Intelligent Threat Intelligence Platform</span>
+        </div>
+
+        <h1 class="headline" aria-label="Intelligent Threat Intelligence For Complete Security Visibility">
+          <span class="line" style="--delay: 0.29s">Intelligent Threat Intelligence</span>
+          <span class="line" style="--delay: 0.38s">For Complete Security Visibility</span>
+        </h1>
+
+        <p class="copy enter" style="--delay: 0.54s">
+          Collect Threat Intelligence, Discover Malicious Indicators, Correlate Honeypot Activity,
+          And Make Informed Security Decisions From One Unified Platform.
+        </p>
+
+        <a class="btn btn--solid btn--cta enter" href="#" style="--delay: 0.68s">
+          Explore Dashboard
+          <span class="arrow" aria-hidden="true">â†’</span>
+        </a>
+      </div>
+    </main>
+
+    <div class="chips" aria-hidden="true">
+      <div class="chip chip--ip">
+        <span class="chip__icon">
+          <svg viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="4.5" stroke="currentColor" stroke-width="1"/>
+            <circle cx="8" cy="8" r="1.35" fill="currentColor"/>
+            <path d="M8 0.8v2.1M8 13.1v2.1M0.8 8h2.1M13.1 8h2.1" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="chip__meta">
+          <span class="chip__label">IP</span>
+          <span class="chip__value">185.220.101.45</span>
+        </span>
+      </div>
+
+      <div class="chip chip--ioc">
+        <span class="chip__icon">
+          <svg viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="5.2" stroke="currentColor" stroke-width="1"/>
+            <circle cx="8" cy="8" r="2.3" stroke="currentColor" stroke-width="1"/>
+            <circle cx="8" cy="8" r="0.9" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="chip__meta">
+          <span class="chip__label">IoC</span>
+          <span class="chip__value">C2 beacon</span>
+        </span>
+      </div>
+
+      <div class="chip chip--warn">
+        <span class="chip__icon">
+          <svg viewBox="0 0 16 16" fill="none">
+            <path d="M8 1.9 14.2 13H1.8L8 1.9Z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+            <path d="M8 5.7v3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="8" cy="11.3" r="0.75" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="chip__meta">
+          <span class="chip__label">Signal</span>
+          <span class="chip__value">Malicious activity</span>
+        </span>
+      </div>
+
+      <div class="chip chip--shield">
+        <span class="chip__icon">
+          <svg viewBox="0 0 16 16" fill="none">
+            <path d="M8 1.5 13.2 3.4v4.15c0 3.1-2.1 5.65-5.2 6.95-3.1-1.3-5.2-3.85-5.2-6.95V3.4L8 1.5Z" stroke="currentColor" stroke-width="1.05" stroke-linejoin="round"/>
+            <path d="m5.6 7.8 1.55 1.55 3.2-3.25" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="chip__meta">
+          <span class="chip__label">Protected</span>
+          <span class="chip__value">Asset secured</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="scroll-hint enter" style="--delay: 1.08s" aria-hidden="true">
+      <svg viewBox="0 0 340 58" fill="none">
+        <defs>
+          <path id="scrollArc" d="M12 48 Q170 -3 328 48"/>
+        </defs>
+        <path class="scroll-arc" d="M12 48 Q170 -3 328 48"/>
+        <text>
+          <textPath href="#scrollArc" startOffset="8%">THREAT INTEL</textPath>
+        </text>
+        <text>
+          <textPath href="#scrollArc" startOffset="92%" text-anchor="end">SECURITY</textPath>
+        </text>
+      </svg>
+      <span class="mouse"><span></span></span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var page = document.querySelector(".page");
+      var video = document.querySelector(".scene__video");
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var revealed = false;
+
+      if (!page || !video) return;
+
+      function revealVideo() {
+        if (revealed || reduceMotion.matches) return;
+        revealed = true;
+        page.classList.add("is-video-ready");
+      }
+
+      function playVideo() {
+        if (reduceMotion.matches) {
+          video.pause();
+          return;
+        }
+
+        var attempt = video.play();
+        if (attempt && typeof attempt.catch === "function") {
+          attempt.catch(function () {
+          });
+        }
+      }
+
+      function primeVideo() {
+        playVideo();
+        requestAnimationFrame(function () {
+          requestAnimationFrame(revealVideo);
+        });
+      }
+
+      if (video.readyState >= 2) {
+        primeVideo();
+      } else {
+        video.addEventListener("loadeddata", primeVideo, { once: true });
+      }
+
+      function onMotionPreferenceChange(event) {
+        if (event.matches) {
+          video.pause();
+          page.classList.remove("is-video-ready");
+        } else {
+          playVideo();
+          revealVideo();
+        }
+      }
+
+      if (typeof reduceMotion.addEventListener === "function") {
+        reduceMotion.addEventListener("change", onMotionPreferenceChange);
+      } else if (typeof reduceMotion.addListener === "function") {
+        reduceMotion.addListener(onMotionPreferenceChange);
+      }
+    })();
+  </script>
+</body>
+</html>
+

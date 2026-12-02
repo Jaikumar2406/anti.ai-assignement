@@ -1,0 +1,16 @@
+[
+  {"external_id": "evt-001", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-02", "port": 22, "protocol": "ssh", "attack_type": "ssh_bruteforce", "payload_summary": "admin:123456", "timestamp": "2026-11-30T10:01:00Z"},
+  {"external_id": "evt-002", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-02", "port": 22, "protocol": "ssh", "attack_type": "ssh_bruteforce", "payload_summary": "root:password", "timestamp": "2026-11-30T10:02:00Z"},
+  {"external_id": "evt-003", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-02", "port": 22, "protocol": "ssh", "attack_type": "ssh_bruteforce", "payload_summary": "ubuntu:ubuntu", "timestamp": "2026-11-30T10:03:00Z"},
+  {"external_id": "evt-004", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-02", "port": 445, "protocol": "smb", "attack_type": "smb_scan", "payload_summary": "SMB negotiate", "timestamp": "2026-11-30T10:04:00Z"},
+  {"external_id": "evt-005", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-01", "port": 80, "protocol": "http", "attack_type": "web_scan", "payload_summary": "GET /.env", "timestamp": "2026-11-30T10:05:00Z"},
+  {"external_id": "evt-006", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-01", "port": 80, "protocol": "http", "attack_type": "web_scan", "payload_summary": "GET /admin", "timestamp": "2026-11-30T10:06:00Z"},
+  {"external_id": "evt-007", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-02", "port": 22, "protocol": "ssh", "attack_type": "ssh_bruteforce", "payload_summary": "pi:raspberry", "timestamp": "2026-11-30T10:07:00Z"},
+  {"external_id": "evt-008", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-02", "port": 22, "protocol": "ssh", "attack_type": "ssh_bruteforce", "payload_summary": "test:test", "timestamp": "2026-11-30T10:08:00Z"},
+  {"external_id": "evt-009", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-02", "port": 445, "protocol": "smb", "attack_type": "smb_scan", "payload_summary": "SMB tree connect", "timestamp": "2026-11-30T10:09:00Z"},
+  {"external_id": "evt-010", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-01", "port": 80, "protocol": "http", "attack_type": "web_scan", "payload_summary": "GET /phpmyadmin", "timestamp": "2026-11-30T10:10:00Z"},
+  {"external_id": "evt-011", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-02", "port": 22, "protocol": "ssh", "attack_type": "ssh_bruteforce", "payload_summary": "oracle:oracle", "timestamp": "2026-11-30T10:11:00Z"},
+  {"external_id": "evt-012", "attacker_ip": "45.12.33.9", "honeypot_id": "HP-02", "port": 22, "protocol": "ssh", "attack_type": "ssh_bruteforce", "payload_summary": "postgres:postgres", "timestamp": "2026-11-30T10:12:00Z"},
+  {"external_id": "evt-013", "attacker_ip": "8.8.8.8", "honeypot_id": "HP-01", "port": 53, "protocol": "dns", "attack_type": "dns_query", "payload_summary": "benign resolver traffic", "timestamp": "2026-11-30T10:13:00Z"},
+  {"external_id": "evt-014", "attacker_ip": "203.0.113.77", "honeypot_id": "HP-03", "port": 3389, "protocol": "rdp", "attack_type": "rdp_probe", "payload_summary": "unrelated scanner", "timestamp": "2026-11-30T10:14:00Z"}
+]
