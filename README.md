@@ -171,3 +171,14 @@ state transitions, allowlist CRUD, stats/settings, and API error shapes.
 
 See `docs/` for the full requirements, architecture, database schema, API contract
 and phase plan.
+
+
+
+## frontend
+frontend : https://anti-ai-assignement.vercel.app/
+
+## backend 
+backend : https://anti-ai-assignement.onrender.com
+
+## video explanation
+demo : https://drive.google.com/file/d/15yn0GSmI7NDkqzlxQIIyVeatd0bdpB8v/view?usp=sharing
